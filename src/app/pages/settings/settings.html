@@ -1,0 +1,49 @@
+<h2 class="text-center mb-4">Beállítások</h2>
+
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-6">
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h4 class="card-title mb-3">Téma</h4>
+
+        <div class="d-flex align-items-center justify-content-between">
+          <span>Világos mód</span>
+          <input type="radio" class="form-check-input ms-2" name="theme" [value]="'light'" [(ngModel)]="theme"
+            (change)="onThemeChange('light')" />
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between mt-2">
+          <span>Sötét mód</span>
+          <input type="radio" class="form-check-input ms-2" name="theme" [value]="'dark'" [(ngModel)]="theme"
+            (change)="onThemeChange('dark')" />
+        </div>
+
+        <p class="text-muted small mt-3">
+          Ugyanaz a beállítás, mint a felső iOS-stílusú kapcsoló.
+        </p>
+      </div>
+    </div>
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h4 class="card-title mb-3">Hőmérsékleti egység</h4>
+
+        <div class="d-flex align-items-center justify-content-between">
+          <span>Celsius (°C)</span>
+          <input type="radio" class="form-check-input ms-2" name="units" [value]="'metric'" [(ngModel)]="units"
+            (change)="onUnitsChange('metric')" />
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between mt-2">
+          <span>Fahrenheit (°F)</span>
+          <input type="radio" class="form-check-input ms-2" name="units" [value]="'imperial'" [(ngModel)]="units"
+            (change)="onUnitsChange('imperial')" />
+        </div>
+
+        <p class="text-muted small mt-3">
+          Ez a beállítás az egész alkalmazásra érvényes.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>

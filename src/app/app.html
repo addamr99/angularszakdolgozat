@@ -1,0 +1,35 @@
+<nav class="mb-4 d-flex justify-content-between align-items-center px-3 py-2">
+  <ul class="nav nav-pills gap-2">
+    <li class="nav-item">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">
+        Kezdőlap
+      </a>
+    </li>
+    <li class="nav-item">
+      <a routerLink="/favorites" routerLinkActive="active" class="nav-link">
+        Kedvencek
+      </a>
+    </li>
+    <li class="nav-item">
+      <a routerLink="/charts" routerLinkActive="active" class="nav-link">
+        Grafikonok
+      </a>
+    </li>
+    <li class="nav-item">
+      <a routerLink="/settings" routerLinkActive="active" class="nav-link">
+        Beállítások
+      </a>
+    </li>
+    <li class="nav-item d-flex align-items-center ms-3">
+      <label class="ios-toggle">
+        <input type="checkbox" (change)="toggleTheme()" [checked]="isDarkMode" />
+        <span class="slider"></span>
+      </label>
+
+    </li>
+  </ul>
+</nav>
+
+<div class="container py-4">
+  <router-outlet></router-outlet>
+</div>

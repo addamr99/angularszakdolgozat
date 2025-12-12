@@ -1,0 +1,65 @@
+<h2 class="text-center mb-4">Grafikonok</h2>
+
+<div class="mb-4 text-center" *ngIf="favorites.length > 0">
+  <select
+    class="form-select w-auto d-inline-block"
+    [(ngModel)]="selectedCity"
+    (change)="loadCharts()"
+  >
+    <option *ngFor="let city of favorites" [value]="city">
+      {{ city }}
+    </option>
+  </select>
+</div>
+
+<p class="text-center" *ngIf="loading">Betöltés...</p>
+<p class="text-danger text-center" *ngIf="error">{{ error }}</p>
+
+<div *ngIf="forecast && !loading" class="row g-4">
+  <div class="col-12 col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4 class="text-center mb-3">Hőmérséklet (°C)</h4>
+        <div style="height: 260px;">
+          <canvas
+            baseChart
+            [data]="tempChartData"
+            [options]="chartOptions"
+            [type]="'line'"
+          ></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4 class="text-center mb-3">Min / Max hőmérséklet</h4>
+        <div style="height: 260px;">
+          <canvas
+            baseChart
+            [data]="minMaxChartData"
+            [options]="chartOptions"
+            [type]="'bar'"
+          ></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4 class="text-center mb-3">Páratartalom (%)</h4>
+        <div style="height: 260px;">
+          <canvas
+            baseChart
+            [data]="humidityChartData"
+            [options]="chartOptions"
+            [type]="'line'"
+          ></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

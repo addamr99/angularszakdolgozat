@@ -1,0 +1,84 @@
+<h2 class="mb-4 text-center">Időjárás kereső (Angular)</h2>
+<div class="input-group mb-3">
+  <input type="text" class="form-control" placeholder="Város neve..." [(ngModel)]="city"
+    (keydown.enter)="handleSearch()" />
+  <button class="btn btn-primary" (click)="handleSearch()">Keresés</button>
+</div>
+
+<p class="text-center" *ngIf="loading">Betöltés...</p>
+<p class="text-danger text-center" *ngIf="error">{{ error }}</p>
+
+<div class="card shadow-sm mt-3" *ngIf="weather && !loading">
+  <div class="card-body text-center">
+
+    <div class="d-flex justify-content-center align-items-center gap-3">
+      <h3 class="card-title m-0">{{ weather.name }}</h3>
+      <button class="btn btn-outline-warning btn-sm" (click)="toggleFavorite()">
+        <span *ngIf="isFavorite">★</span>
+        <span *ngIf="!isFavorite">☆</span>
+      </button>
+    </div>
+
+    <p class="card-text mt-3">
+      Hőmérséklet: {{ weather.main.temp }} {{ unitSymbol }}
+    </p>
+
+    <p class="card-text">
+      Leírás: {{ currentDescription }}
+    </p>
+
+  </div>
+</div>
+
+<div *ngIf="dailyForecast.length > 0 && !loading" class="mt-4">
+  <h3 class="text-center mb-3">5 napos előrejelzés</h3>
+
+  <div class="row g-3">
+
+    <div class="col-12 col-sm-6 col-md-4 col-lg-2" *ngFor="let day of dailyForecast">
+      <div class="card h-100 text-center shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">
+            {{ dayName(day[0]) }}<br />
+            <small class="text-muted">{{ day[0] }}</small>
+          </h5>
+
+          <img [src]="'https://openweathermap.org/img/wn/' + day[1].icon + '@2x.png'" [alt]="day[1].desc"
+            class="img-fluid" />
+
+          <p class="fw-bold mt-2">
+            {{ translate(day[1].desc) }}
+          </p>
+
+          <p>
+            Min: {{ day[1].min | number:'1.0-1' }}
+            {{ unitSymbol }}
+          </p>
+
+          <p>
+            Max: {{ day[1].max | number:'1.0-1' }}
+            {{ unitSymbol }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-md-4 col-lg-2" *ngIf="todayChartData && !loading">
+      <div class="card h-100 text-center shadow-sm">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">
+            Mai hőmérséklet
+            <span class="text-muted" style="font-size: 0.8rem;">
+              {{ unitSymbol }}
+            </span>
+          </h5>
+
+          <div style="height: 200px;">
+            <canvas baseChart [data]="todayChartData" [options]="todayChartOptions" [type]="'line'"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

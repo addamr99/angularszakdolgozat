@@ -1,0 +1,118 @@
+<div class="py-4">
+  <h2 class="mb-4 text-center">Kedvenc városok</h2>
+
+  <p class="text-center text-muted" *ngIf="favorites.length === 0">
+    Még nincs egy kedvenc város sem.
+  </p>
+
+  <div class="mb-4 text-center" *ngIf="favorites.length > 0">
+    <span class="me-2">Rendezés:</span>
+
+    <button class="btn btn-outline-secondary btn-sm me-2" [class.active]="sortMode === 'alpha'"
+      (click)="setSortMode('alpha')">
+      Név szerint
+    </button>
+
+    <button class="btn btn-outline-secondary btn-sm me-2" [class.active]="sortMode === 'recent'"
+      (click)="setSortMode('recent')">
+      Legutóbbi elöl
+    </button>
+
+    <button class="btn btn-outline-secondary btn-sm" [class.active]="sortMode === 'oldest'"
+      (click)="setSortMode('oldest')">
+      Legrégebbi elöl
+    </button>
+  </div>
+
+  <div class="row" *ngIf="favorites.length > 0">
+    <div class="col-12 col-md-4 mb-3">
+      <ul class="list-group">
+        <li class="list-group-item d-flex justify-content-between align-items-center"
+          *ngFor="let city of sortedFavorites">
+          <button type="button" class="btn btn-link p-0 me-2 text-start flex-grow-1" (click)="selectCity(city)"
+            [class.fw-bold]="city === selectedCity">
+            {{ city }}
+          </button>
+
+          <button type="button" class="btn btn-sm btn-outline-danger" (click)="remove(city)">
+            ✕
+          </button>
+        </li>
+      </ul>
+
+      <div class="mt-3 text-center">
+        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="clearAll()">
+          Összes törlése
+        </button>
+      </div>
+    </div>
+    <div class="col-12 col-md-8">
+
+      <div *ngIf="loading" class="text-center py-5">
+        <p>Betöltés...</p>
+      </div>
+
+      <div *ngIf="error && !loading" class="text-center text-danger py-5">
+        {{ error }}
+      </div>
+
+      <div *ngIf="!selectedCity && !loading && !error" class="text-center py-5 text-muted">
+        Nincs város kiválasztva.
+      </div>
+
+      <div class="card shadow-sm mb-4" *ngIf="weather && !loading && !error">
+        <div class="card-body text-center">
+          <h3 class="card-title">{{ weather.name }}</h3>
+          <p class="card-text">
+            Hőmérséklet: {{ weather.main.temp }} {{ unitSymbol }}
+          </p>
+          <p class="card-text">
+            Leírás: {{ currentDescription }}
+          </p>
+        </div>
+      </div>
+
+      <div *ngIf="dailyForecast.length > 0 && !loading && !error">
+        <h3 class="mb-3 text-center">
+          5 napos előrejelzés – {{ selectedCity }}
+        </h3>
+
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3" *ngFor="let day of dailyForecast">
+            <div class="card h-100 text-center shadow-sm">
+              <div class="card-body">
+                <h5 class="card-title">
+                  {{ dayName(day[0]) }}<br />
+                  <small class="text-muted">{{ day[0] }}</small>
+                </h5>
+
+                <img [src]="'https://openweathermap.org/img/wn/' + day[1].icon + '@2x.png'" [alt]="day[1].desc"
+                  class="img-fluid" />
+
+                <p class="fw-bold mt-2">
+                  {{ translate(day[1].desc) }}
+                </p>
+
+
+                <p>Min: {{ day[1].min | number: '1.0-1' }} {{ unitSymbol }}</p>
+                <p>Max: {{ day[1].max | number: '1.0-1' }} {{ unitSymbol }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3" *ngIf="todayChartData && !loading && !error">
+            <div class="card h-100 text-center shadow-sm">
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Mai hőmérséklet</h5>
+
+                <div style="height: 200px;">
+                  <canvas baseChart [data]="todayChartData" [options]="todayChartOptions" [type]="'line'"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
